@@ -6,15 +6,15 @@ export default function contactsReducer(
     {type, payload}
 ) {
     switch (type) {
-        case ACTION_TYPES.ADD_CONTACT:
+        case ACTION_TYPES.POST_CONTACT_ACTION:
             return [...state, payload];
-        case ACTION_TYPES.EDIT_CONTACT:
+        case ACTION_TYPES.PUT_CONTACT_ACTION:
             return state.map(contact =>
                 contact.id === payload.id ? payload : contact
             );
-        case ACTION_TYPES.DELETE_CONTACT:
+        case ACTION_TYPES.DELETE_CONTACT_ACTION:
             return state.filter(contact => contact.id !== payload);
-        case ACTION_TYPES.GET_CONTACTS:
+        case ACTION_TYPES.GET_CONTACTS_ACTION:
             return [...payload];
         default:
             return state;
