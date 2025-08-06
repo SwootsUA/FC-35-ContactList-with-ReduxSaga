@@ -1,6 +1,7 @@
 import {useCallback, useEffect} from 'react';
 import {useSelector, useDispatch} from 'react-redux';
 import {SyncLoader} from 'react-spinners';
+import {useSpinDelay} from 'spin-delay';
 import ListItem from '../ListItem/ListItem';
 import {
     deleteContactAction,
@@ -22,13 +23,18 @@ function ContactList() {
         [dispatch]
     );
 
+    const showSpinner = useSpinDelay(contactsState.isPending, {
+        delay: 200,
+        minDuration: 200,
+    });
+
     return (
         <div className="list">
             <SyncLoader
                 size={10}
                 color="#6e6e6e"
                 speedMultiplier={0.75}
-                loading={contactsState.isPending}
+                loading={showSpinner}
                 className="spinner"
             />
             <div className="scroll-box">
