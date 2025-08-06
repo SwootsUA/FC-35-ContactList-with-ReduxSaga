@@ -8,7 +8,7 @@ export default function currentContactReducer(
     switch (type) {
         case ACTION_TYPES.SET_CURRENT_CONTACT_ID:
             return payload;
-        case ACTION_TYPES.DELETE_CONTACT:
+        case ACTION_TYPES.DELETE_CONTACT_SUCCESS:
             if (payload === state) {
                 return currentContactState;
             }

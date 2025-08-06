@@ -3,7 +3,7 @@ import contactsReducer from './contactsReducer';
 import currentContactReducer from './currentContactReducer';
 
 const rootReducer = combineReducers({
-    contacts: contactsReducer,
+    contactsState: contactsReducer,
     currentContactId: currentContactReducer,
 });
 

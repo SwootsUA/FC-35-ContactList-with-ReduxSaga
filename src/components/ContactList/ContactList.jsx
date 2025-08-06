@@ -1,34 +1,30 @@
 import {useCallback, useEffect} from 'react';
 import {useSelector, useDispatch} from 'react-redux';
 import ListItem from '../ListItem/ListItem';
-import {deleteContact, getContacts} from '../../store/actions/contactActions';
-import api from '../../api/contacts-service';
+import {
+    deleteContactAction,
+    getContactsAction,
+} from '../../store/actions/contactActions';
 import './ContactList.css';
 
 function ContactList() {
     const dispatch = useDispatch();
-    const contacts = useSelector(state => state.contacts);
+    const contactsState = useSelector(state => state.contactsState);
     const currentContactId = useSelector(state => state.currentContactId);
 
     useEffect(() => {
-        api.get('/contacts').then(({data}) => dispatch(getContacts(data)));
+        dispatch(getContactsAction());
     }, [dispatch]);
 
     const deleteListContact = useCallback(
-        id => {
-            api.delete(`/contacts/${id}`)
-                .then(() => {
-                    dispatch(deleteContact(id));
-                })
-                .catch(error => console.error(error));
-        },
+        id => dispatch(deleteContactAction(id)),
         [dispatch]
     );
 
     return (
         <div className="scroll-box">
             <ul>
-                {contacts.map(contact => (
+                {contactsState.contacts.map(contact => (
                     <ListItem
                         selected={currentContactId === contact.id}
                         contact={contact}
