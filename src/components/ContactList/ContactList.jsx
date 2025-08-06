@@ -1,5 +1,6 @@
 import {useCallback, useEffect} from 'react';
 import {useSelector, useDispatch} from 'react-redux';
+import {SyncLoader} from 'react-spinners';
 import ListItem from '../ListItem/ListItem';
 import {
     deleteContactAction,
@@ -22,17 +23,26 @@ function ContactList() {
     );
 
     return (
-        <div className="scroll-box">
-            <ul>
-                {contactsState.contacts.map(contact => (
-                    <ListItem
-                        selected={currentContactId === contact.id}
-                        contact={contact}
-                        key={contact.id}
-                        deleteContact={deleteListContact}
-                    />
-                ))}
-            </ul>
+        <div className="list">
+            <SyncLoader
+                size={10}
+                color="#6e6e6e"
+                speedMultiplier={0.75}
+                loading={contactsState.isPending}
+                className="spinner"
+            />
+            <div className="scroll-box">
+                <ul>
+                    {contactsState.contacts.map(contact => (
+                        <ListItem
+                            selected={currentContactId === contact.id}
+                            contact={contact}
+                            key={contact.id}
+                            deleteContact={deleteListContact}
+                        />
+                    ))}
+                </ul>
+            </div>
         </div>
     );
 }
